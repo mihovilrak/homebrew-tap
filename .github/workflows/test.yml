@@ -31,6 +31,14 @@ jobs:
       matrix:
         os: [macos-15-intel, macos-15, ubuntu-latest, ubuntu-24.04-arm]
         formula: ${{ fromJSON(needs.formulae.outputs.names) }}
+        # Homebrew stopped shipping bottles for Intel Macs in September 2026,
+        # so this job builds Tesseract and its whole dependency tree from
+        # source. That took 50 minutes and then failed in
+        # gobject-introspection, which is outside anything this tap controls.
+        # Intel Mac users install lensquery with the shell installer or cargo.
+        exclude:
+          - os: macos-15-intel
+            formula: lensquery
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
