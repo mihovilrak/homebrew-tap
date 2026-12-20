@@ -50,6 +50,16 @@ jobs:
           if grep -q '^  test do' "Formula/$FORMULA.rb"; then
             brew test "mihovilrak/tap/$FORMULA"
           fi
-      - run: brew audit --formula "mihovilrak/tap/$FORMULA"
+      # cargo-dist writes an explicit version line into every formula it
+      # generates, which audit flags as redundant with the URL. The formula is
+      # rewritten on each release, so the fix cannot live here. Across the
+      # matrix, the install step has already checked every URL and checksum.
+      - name: Audit
         env:
           FORMULA: ${{ matrix.formula }}
+        run: |
+          except=()
+          if grep -q 'BINARY_ALIASES' "Formula/$FORMULA.rb"; then
+            except=(--except=specs)
+          fi
+          brew audit --formula "${except[@]}" "mihovilrak/tap/$FORMULA"
