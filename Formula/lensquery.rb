@@ -1,25 +1,25 @@
 class Lensquery < Formula
   desc "Offline full-text search over the text inside your images. One binary, SQLite FTS5, no server."
   homepage "https://github.com/mihovilrak/lensquery"
-  version "0.1.1"
+  version "0.1.2"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.1/lensquery-aarch64-apple-darwin.tar.xz"
-      sha256 "0c4cfa8682edc0c71a7ded0eab38994cef9821b9199f940ca3c39eb34d41c0ff"
+      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.2/lensquery-aarch64-apple-darwin.tar.xz"
+      sha256 "8be1290e1e1380feac0f9c72c821ac947eb5208602aec2727918008713636b44"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.1/lensquery-x86_64-apple-darwin.tar.xz"
-      sha256 "ccdda8a9a9507e5e4f4d2383c095af1d65b7f461da16fc43f1ce93e7db77bea6"
+      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.2/lensquery-x86_64-apple-darwin.tar.xz"
+      sha256 "781d0d6622e9a0746ecd4e107380ad676a0d4e32c459363cfdba21f43374aa49"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.1/lensquery-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "2a57e6aadd571353c6466ca33d864b99132309571a8079826e0d6ba20a32b27b"
+      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.2/lensquery-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "fbcd0c0238c34e3f08030a150c4cbfea4658981aecfd9a0272ac571c4ebc288e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.1/lensquery-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "8356e2743f8ac94747ca40e5bbe9e0397763d3593c321d2cfc0e8c926b683f28"
+      url "https://github.com/mihovilrak/lensquery/releases/download/v0.1.2/lensquery-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "2f158227f56acd0b3ced74fd1650053f1605b8add42a3eb2c76959eb4d882769"
     end
   end
   license "MIT"
